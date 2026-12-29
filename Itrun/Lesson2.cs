@@ -2,171 +2,102 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Itrun
+namespace Itrun;
+public static class Lesson2
 {
-    public static class Lesson2
+    public static void ClassWork()
     {
-        public static void ClassWork()
+        /*
+        string Name = "Shukrulloh";
+        int age = 22;
+        double height = 1.7;
+        bool isStudent  = true;
+
+        Console.WriteLine($"My name is {Name}.");
+        Console.WriteLine($"I am {age} y.o.");
+        Console.WriteLine($"I am {height}m tall.");
+        Console.WriteLine($"Am I student: {isStudent}.");
+        
+        Console.WriteLine();
+        double a = 13.515505;
+        Console.WriteLine($"{a:F1}"); // 13.5
+        Console.WriteLine($"{a:F2}"); // 13.51
+        Console.WriteLine($"{a:F3}"); // 13.516 происходит округление как Round
+        Math.Round(a); // Округление по математическим правилам
+        Console.WriteLine(Math.Ceiling(a)); // Округление вверх 14
+        Console.WriteLine(Math.Floor(a)); // Округление вниз 13
+
+
+        decimal x = 0.1m;
+        decimal y = 0.2m;
+        double x1 = 0.1;
+        double y1 = 0.2;
+        float x2 = 0.1f;
+        float y2 = 0.2f;
+        Console.WriteLine(x + y);   // 0.3 (decimal: точен для десятичных дробей, подходит для денег)
+        Console.WriteLine(x1 + y1); // 0.30000000000000004 (double: небольшая погрешность, зато быстро)
+        Console.WriteLine(x2 + y2); // 0.3 (float: точность ещё ниже, зато занимает меньше памяти)
+
+        string Input = "1";
+        if (int.TryParse(Input, out int arg))
         {
-            // Знаем что не может быть null
-            // decimal salary = decimal.Parse(Console.ReadLine()!);
+            Console.WriteLine(int.Parse(Input));
+        }
+        else
+        {
+            Console.WriteLine("Raqam nest!");
+        }
+        */
+    }
 
-            // If / else
-            Console.WriteLine("tj=1, en=2, ru=2");
-            try
-            {
-                int result = int.Parse(Console.ReadLine()!);
-                // int result;
-                // int.TryParse(Console.ReadLine(), out result);
+    public static void HomeWork()
+    {
+        // Prices
+        int BreadPrice = 3;
+        int MilkPrice = 12;
+        decimal DiscountPercent = 10m;
+        decimal Discount = 0m;
 
-                if (result == 1) Console.WriteLine("Assalomu Aleykum");
-                else if (result == 2) Console.WriteLine("Hello");
-                else if (result == 3) Console.WriteLine("Privet");
-                else Console.WriteLine("Error");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
+        // Input
+        Console.Write("Номи Шумо?: ");
+        string CustomerName = Console.ReadLine();
+        Console.Write("Чанто Нон?: ");
+        int BreadCount = int.Parse(Console.ReadLine());
+        Console.Write("Чанто Шир?: ");
+        int MilkCount = int.Parse(Console.ReadLine());
 
-            // Примеры
-            string? UserName = null;
-            string check = UserName ?? "Guest";
-            Console.WriteLine(check == "Guest" ? "No username" : check);
+        // Total & Discount
+        decimal Total = BreadCount * BreadPrice + MilkCount * MilkPrice;
+        if (Total >= 1000)
+        {
+            Discount = Total * (DiscountPercent / 100);
+            Total -= Discount;
         }
 
-        public static void Tickets()
-        {
-            Console.Write("Enter your age: ");
-            int age = int.Parse(Console.ReadLine());
+        // is enough?
+        Console.WriteLine($"Аз Шумо: {Total}");
+        Console.Write("Чан пул медихед: ");
+        decimal CustomerPay = decimal.Parse(Console.ReadLine());
+        bool IsEnoughMoney = false;
 
-            if (age < 7) Console.WriteLine("Free");
-            else if (age <= 17) Console.WriteLine("Child ticket");
-            else Console.WriteLine("Adult ticket");
-         }
-
-        public static void Weekday()
+        // Receipt
+        if (CustomerPay >= Total)
         {
-            Console.Write("Enter a number (1-7): ");
-            int? day = int.Parse(Console.ReadLine()!);
-            
-            if (day is null) return;
-                
-            switch (day)
-            {
-                case 1:
-                    Console.WriteLine("Monday");
-                    break;
-                case 2:
-                    Console.WriteLine("Tuesday");
-                    break;
-                case 3:
-                    Console.WriteLine("Wednesday");
-                    break;
-                case 4:
-                    Console.WriteLine("Thursday");
-                    break;
-                case 5:
-                    Console.WriteLine("Friday");
-                    break;
-                case 6:
-                    Console.WriteLine("Saturday");
-                    break;
-                case 7:
-                    Console.WriteLine("Sunday");
-                    break;
-                default:
-                    Console.WriteLine("Wrong number");
-                    break;
-            }
+            IsEnoughMoney = true;
+            Console.WriteLine("========== Receipt ==========");
+            Console.WriteLine($"Customer: {CustomerName}");
+            Console.WriteLine($"Bread: {BreadPrice} x {BreadCount} = {BreadCount * BreadPrice}");
+            Console.WriteLine($"Milk: {MilkPrice} x {MilkCount} = {MilkCount * MilkPrice}");
+            Console.WriteLine($"Discount: {Discount}");
+            Console.WriteLine($"Total: {Total}");
+            Console.WriteLine($"To pay: {CustomerPay}");
+            Console.WriteLine($"EnoughMoney: {IsEnoughMoney}");
+            Console.WriteLine($"Change: {CustomerPay - Total}");
+            Console.WriteLine("==============================");
         }
-
-        public static void Calculator()
+        else
         {
-            Console.Write("Enter first number: ");
-            double num1 = double.Parse(Console.ReadLine()!);
-
-            Console.Write("Enter a sign (+, -, *, /): ");
-            string? sign = Console.ReadLine();
-
-            Console.Write("Enter second number: ");
-            double num2 = double.Parse(Console.ReadLine()!);
-
-            if (sign == "+")
-                Console.WriteLine("Result: " + (num1 + num2));
-            
-            else if (sign == "-")
-                Console.WriteLine("Result: " + (num1 - num2));
-            
-            else if (sign == "*")
-                Console.WriteLine("Result: " + (num1 * num2));
-            
-            else if (sign == "/")
-            {
-                if (num2 != 0) Console.WriteLine("Result: " + (num1 / num2));
-                else Console.WriteLine("Cannot divide by 0");
-            }
-            else
-                Console.WriteLine("Error");
-        }
-
-        public static void Login()
-        {
-            Console.Write("Enter username: ");
-            string? username = Console.ReadLine();
-
-            Console.Write("Enter password: ");
-            string? password = Console.ReadLine();
-
-            if (username == "admin" && password == "1234")
-            {
-                Console.WriteLine("Welcome");
-            }
-            else
-            {
-                Console.WriteLine("Wrong name or password");
-            }
-        }
-        public static void HomeWork()
-        {
-            Console.Write("Price: ");
-            decimal price = decimal.Parse(Console.ReadLine());
-            Console.Write("Count: ");
-            int count = int.Parse(Console.ReadLine());
-            Console.Write("Pay with (1 or 2): ");
-            int pay = int.Parse(Console.ReadLine());
-
-            if (count <= 0)
-                Console.WriteLine("Wrong count");
-            else
-            {
-                decimal total = price * count;
-                decimal discount = 0m;
-
-                if (total > 500)
-                {
-                    discount = total * 10 / 100;
-                }
-
-                string payment;
-                switch (pay)
-                {
-                    case 1:
-                        payment = "Cash";
-                        break;
-                    case 2:
-                        payment = "Card";
-                        break;
-                    default:
-                        payment = "Unknown";
-                        break;
-                }
-
-                Console.WriteLine($"Total: {total:F2}");
-                Console.WriteLine($"Discount: {discount:F2}");
-                Console.WriteLine($"To pay: {total - discount:F2}");
-                Console.WriteLine($"Payment: {payment}");
-            }
+            Console.WriteLine("Пул нарасид!");
         }
     }
 }
